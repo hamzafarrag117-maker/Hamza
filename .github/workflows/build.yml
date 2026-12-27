@@ -20,9 +20,13 @@ jobs:
           pip install --upgrade pip
           pip install buildozer "cython==0.29.36"
       - name: Build APK
-        run: yes | buildozer android debug
+        run: |
+          sed -i '/^android.build_tools_version/d' buildozer.spec
+          sed -i '/^android.api/d' buildozer.spec
+          sed -i '/^\[app\]/a android.build_tools_version = 34.0.0' buildozer.spec
+          sed -i '/^\[app\]/a android.api = 34' buildozer.spec
+          yes | buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
           name: HamzaFootball-APK
           path: bin/*.apk
-  
